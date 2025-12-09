@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VitalVoice - SpeakSpace Simulator</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            /* Indigo */
+            --danger: #ef4444;
+            /* Red */
+            --success: #22c55e;
+            /* Green */
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #1e293b;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .mobile-frame {
+            background: var(--card);
+            width: 100%;
+            max-width: 400px;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            border: 8px solid #334155;
+            /* Phone bezel look */
+        }
+
+        .header {
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 1.2rem;
+        }
+
+        .header p {
+            margin: 5px 0 0;
+            opacity: 0.8;
+            font-size: 0.8rem;
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+            color: #64748b;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            box-sizing: border-box;
+            /* Fix padding issues */
+            font-family: inherit;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+        }
+
+        .action-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.1s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .action-btn:active {
+            transform: scale(0.98);
+        }
+
+        .action-btn:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 12px;
+            border-left: 5px solid var(--primary);
+            display: none;
+            /* Hidden by default */
+            font-size: 0.9rem;
+        }
+
+        .result-box.error {
+            border-left-color: var(--danger);
+            background: #fef2f2;
+        }
+
+        .result-box.success {
+            border-left-color: var(--success);
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e0e7ff;
+            color: #3730a3;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="mobile-frame">
+        <div class="header">
+            <h1>VitalVoice Action</h1>
+            <p>SpeakSpace Workflow Simulator</p>
+        </div>
+
+        <div class="content">
+            <div class="form-group">
+                <label>Backend URL</label>
+                <input type="url" id="backendUrl" value="http://127.0.0.1:8000/webhook"
+                    placeholder="http://127.0.0.1:8000/webhook">
+            </div>
+
+            <div class="form-group">
+                <label>Simulated Voice Input</label>
+                <textarea id="promptText" rows="4"
+                    placeholder="Example: I feel dizzy and my heart rate is 110. I took an aspirin an hour ago.">I feel a sharp pain in my chest and my heart rate is 140. I am sweating profusely.</textarea>
+            </div>
+
+            <button class="action-btn" onclick="triggerWorkflow()" id="submitBtn">
+                <span>🚀 Run Workflow</span>
+            </button>
+
+            <div id="resultArea" class="result-box">
+                <h3 style="margin-top:0">Analysis Result</h3>
+                <div id="resultContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        async function triggerWorkflow() {
+            const url = document.getElementById('backendUrl').value;
+            const text = document.getElementById('promptText').value;
+            const btn = document.getElementById('submitBtn');
+            const resultArea = document.getElementById('resultArea');
+            const resultContent = document.getElementById('resultContent');
+
+            // Reset UI
+            btn.disabled = true;
+            btn.innerHTML = "Processing...";
+            resultArea.style.display = 'none';
+            resultArea.className = 'result-box';
+
+            // 1. Construct the Payload (Strictly following PDF Page 1) [cite: 18-23]
+            const payload = {
+                "prompt": text,
+                "note_id": "note_" + Date.now(),
+                "timestamp": new Date().toISOString()
+            };
+
+            try {
+                // 2. Send POST Request
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer test_token_123' // [cite: 31-35]
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json();
+
+                // 3. Render Output
+                if (response.ok) {
+                    resultArea.style.display = 'block';
+                    resultArea.classList.add('success');
+
+                    // If the backend returns 'analysis' (as per our main.py), show it prettily
+                    if (data.analysis) {
+                        let html = `<strong>Triage:</strong> ${data.analysis.triage_level}<br>`;
+                        html += `<strong>Advice:</strong> ${data.analysis.actionable_advice}<br>`;
+                        html += `<div style="margin-top:10px">`;
+                        data.analysis.symptoms.forEach(sym => {
+                            html += `<span class="tag">${sym}</span>`;
+                        });
+                        html += `</div>`;
+                        resultContent.innerHTML = html;
+                    } else {
+                        resultContent.textContent = JSON.stringify(data, null, 2);
+                    }
+                } else {
+                    throw new Error(data.detail || "Server Error");
+                }
+
+            } catch (error) {
+                resultArea.style.display = 'block';
+                resultArea.classList.add('error');
+                resultContent.innerHTML = `<strong>Error:</strong> ${error.message}<br><br><em>Tip: Is the backend running? Is CORS enabled?</em>`;
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = "<span>🚀 Run Workflow</span>";
+            }
+        }
+    </script>
+
+</body>
+
+</html>

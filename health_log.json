@@ -1,0 +1,150 @@
+[
+  {
+    "raw_data": {
+      "prompt": "I feel a sharp pain in my chest and my heart rate is 140. I am sweating profusely.",
+      "note_id": "note_1765270568775",
+      "timestamp": "2025-12-09T08:56:08.775Z"
+    },
+    "analysis": {
+      "symptoms": [
+        "Error processing text"
+      ],
+      "vitals": {},
+      "triage_level": "Yellow",
+      "actionable_advice": "System checks required. Reason: Gemini API Key missing or invalid configuration."
+    },
+    "processed_at": "2025-12-09T14:26:08.785807"
+  },
+  {
+    "raw_data": {
+      "prompt": "I feel a sharp pain in my chest and my heart rate is 140. I am sweating profusely.",
+      "note_id": "note_1765270678406",
+      "timestamp": "2025-12-09T08:57:58.406Z"
+    },
+    "analysis": {
+      "symptoms": [
+        "Error processing text"
+      ],
+      "vitals": {},
+      "triage_level": "Yellow",
+      "actionable_advice": "System checks required. Reason: Gemini API Key missing or invalid configuration."
+    },
+    "processed_at": "2025-12-09T14:27:58.413850"
+  },
+  {
+    "raw_data": {
+      "prompt": "I feel a sharp pain in my chest and my heart rate is 140. I am sweating profusely.",
+      "note_id": "note_1765270679240",
+      "timestamp": "2025-12-09T08:57:59.240Z"
+    },
+    "analysis": {
+      "symptoms": [
+        "Error processing text"
+      ],
+      "vitals": {},
+      "triage_level": "Yellow",
+      "actionable_advice": "System checks required. Reason: Gemini API Key missing or invalid configuration."
+    },
+    "processed_at": "2025-12-09T14:27:59.246848"
+  },
+  {
+    "raw_data": {
+      "prompt": "I feel a sharp pain in my chest and my heart rate is 140. I am sweating profusely.",
+      "note_id": "note_1765270685707",
+      "timestamp": "2025-12-09T08:58:05.707Z"
+    },
+    "analysis": {
+      "symptoms": [
+        "Error processing text"
+      ],
+      "vitals": {},
+      "triage_level": "Yellow",
+      "actionable_advice": "System checks required. Reason: Gemini API Key missing or invalid configuration."
+    },
+    "processed_at": "2025-12-09T14:28:05.715136"
+  },
+  {
+    "raw_data": {
+      "prompt": "I feel a sharp pain in my chest and my heart rate is 140. I am sweating profusely.",
+      "note_id": "note_1765270696306",
+      "timestamp": "2025-12-09T08:58:16.306Z"
+    },
+    "analysis": {
+      "symptoms": [
+        "Error processing text"
+      ],
+      "vitals": {},
+      "triage_level": "Yellow",
+      "actionable_advice": "System checks required. Reason: Gemini API Key missing or invalid configuration."
+    },
+    "processed_at": "2025-12-09T14:28:16.313586"
+  },
+  {
+    "raw_data": {
+      "prompt": "I feel a sharp pain in my chest and my heart rate is 140. I am sweating profusely.",
+      "note_id": "note_1765271027039",
+      "timestamp": "2025-12-09T09:03:47.039Z"
+    },
+    "analysis": {
+      "symptoms": [
+        "Error processing text"
+      ],
+      "vitals": {},
+      "triage_level": "Yellow",
+      "actionable_advice": "System checks required. Reason: AI processing error: 404 models/gemini-pro is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods."
+    },
+    "processed_at": "2025-12-09T14:33:47.740657"
+  },
+  {
+    "raw_data": {
+      "prompt": "I feel a sharp pain in my chest and my heart rate is 140. I am sweating profusely.",
+      "note_id": "note_1765271171688",
+      "timestamp": "2025-12-09T09:06:11.688Z"
+    },
+    "analysis": {
+      "symptoms": [
+        "Error processing text"
+      ],
+      "vitals": {},
+      "triage_level": "Yellow",
+      "actionable_advice": "System checks required. Reason: AI processing error: 404 models/gemini-1.5-flash is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods."
+    },
+    "processed_at": "2025-12-09T14:36:12.338977"
+  },
+  {
+    "raw_data": {
+      "prompt": "I feel a sharp pain in my chest and my heart rate is 140. I am sweating profusely.",
+      "note_id": "note_1765271374270",
+      "timestamp": "2025-12-09T09:09:34.270Z"
+    },
+    "analysis": {
+      "symptoms": [
+        "Error processing text"
+      ],
+      "vitals": {},
+      "triage_level": "Yellow",
+      "actionable_advice": "System checks required. Reason: AI processing error: 404 models/gemini-1.5-flash-002 is not found for API version v1beta, or is not supported for generateContent. Call ListModels to see the list of available models and their supported methods."
+    },
+    "processed_at": "2025-12-09T14:39:34.504547"
+  },
+  {
+    "raw_data": {
+      "prompt": "I feel a sharp pain in my chest and my heart rate is 140. I am sweating profusely.",
+      "note_id": "note_1765271798784",
+      "timestamp": "2025-12-09T09:16:38.784Z"
+    },
+    "analysis": {
+      "symptoms": [
+        "sharp pain in my chest",
+        "sweating profusely"
+      ],
+      "vitals": {
+        "heart_rate": 140,
+        "bp": null
+      },
+      "triage_level": "Red",
+      "actionable_advice": "Seek immediate emergency medical attention by calling emergency services."
+    },
+    "processed_at": "2025-12-09T14:46:43.494232"
+  }
+]
